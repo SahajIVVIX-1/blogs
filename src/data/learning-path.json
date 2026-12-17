@@ -1425,5 +1425,41 @@
       "Economic ROI of Autonomous Agents: Calculating Developer Hours Saved vs API Inference Costs",
       "Future of Agentic AI: From Scripted Tool Use to Self-Evolving General Purpose Digital Coworkers"
     ]
+  },
+  {
+    "n": 16,
+    "name": "Inference Systems & Efficient AI",
+    "from": "2026-11-28",
+    "to": "2026-12-18",
+    "topics": [
+      "Prefill and Decode: The Two Phases of LLM Inference",
+      "KV Cache Sizing From First Principles",
+      "Paged KV Allocation and Fragmentation",
+      "Continuous Batching at Iteration Level",
+      "Chunked Prefill and Latency Targets",
+      "Prefix Caching With a Token Trie",
+      "Grouped-Query Attention",
+      "Sliding-Window Attention and Rolling Buffers",
+      "Speculative Decoding and Acceptance Rate",
+      "Sampling: Temperature, Top-p and Min-p",
+      "Constrained Decoding With a State Machine",
+      "Symmetric and Asymmetric Integer Quantization",
+      "Per-Channel Scales and Outliers",
+      "Four-Bit Weights and Block-Wise Scales",
+      "Activation-Aware Weight Quantization",
+      "Magnitude Pruning and Sparsity",
+      "Low-Rank Compression With the SVD",
+      "Knowledge Distillation Losses",
+      "Mixture-of-Experts Routing Cost",
+      "Disaggregating Prefill and Decode",
+      "Activation Checkpointing",
+      "Sharding Optimizer State (ZeRO)",
+      "Mixed Precision and Why BF16 Is Common",
+      "Attention Cost and Tiling",
+      "Rotary Position Embeddings",
+      "Evicting Tokens From the KV Cache",
+      "Load Testing: Percentiles Over Averages",
+      "Cost per Million Tokens"
+    ]
   }
 ]

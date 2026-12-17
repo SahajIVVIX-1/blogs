@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const TRACKS = [
-  { icon: 'book' as const, tag: 'Study guides', title: <>Structured technical <em>notes</em></>, text: 'Sequential, topic-by-topic curriculum notes across 15 engineering phases. Every code snippet is executed in a controlled Python / C++ environment before publishing.' },
+  { icon: 'book' as const, tag: 'Study guides', title: <>Structured technical <em>notes</em></>, text: 'Sequential, topic-by-topic curriculum notes across 16 engineering phases. Every code snippet is executed in a controlled Python / C++ environment before publishing.' },
   { icon: 'paper' as const, tag: 'Paper digests', title: <>Frontier research <em>breakdowns</em></>, text: 'Rigorous breakdowns of breakthrough papers from arXiv and Hugging Face Daily Papers, cataloguing the mathematical formulations, benchmarks and architectures.' },
   { icon: 'bolt' as const, tag: 'AI updates', title: <>Industry <em>releases</em></>, text: 'Concise, factual summaries of foundation model releases, technical reports and major library milestones, straight from official engineering blogs and model cards.' },
 ];

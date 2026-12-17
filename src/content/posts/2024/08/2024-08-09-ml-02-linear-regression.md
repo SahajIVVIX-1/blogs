@@ -49,7 +49,7 @@ Consequently, the linear system $X\mathbf{w} = \mathbf{y}$ is **overdetermined**
 
 ```mermaid
 flowchart TD
-    T(["Linear Regression: Orthogonal Projection onto the Column Space"]):::title
+    T(["Machine Learning · Ordinary Least Squares: Geometric Orthogonal Projection #amp; Derivation"]):::title
     a["Target y outside the column space"]
     b["Find closest point in col(X)"]
     c["Residual orthogonal to every column"]

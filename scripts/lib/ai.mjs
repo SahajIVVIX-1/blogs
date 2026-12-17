@@ -35,7 +35,7 @@ export async function feedItems(feed, from, to) {
   const out = [];
   for (let page = 1; page <= (feed.paged ? 400 : 1); page++) {
     const url = feed.paged ? `${feed.url}?paged=${page}` : feed.url;
-    const { body, status, fetched_at } = await cachedFetch(url);
+    const { body, status, fetched_at } = await cachedFetch(url, { maxAgeDays: 0.5 });
     if (status >= 400) break;
     const items = parseFeed(body, feed.publisher).map((i) => ({ ...i, fetched_at }));
     out.push(...items.filter((i) => i.date >= from && i.date <= to));

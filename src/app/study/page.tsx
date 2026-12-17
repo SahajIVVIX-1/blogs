@@ -25,7 +25,7 @@ export default function StudyPage() {
       />
 
       <section>
-        <SectionHead kicker="Tracks" title={<>Fifteen <em>phases</em></>} sub="Open any track to explore its sequential lessons and topics." />
+        <SectionHead kicker="Tracks" title={<>Sixteen <em>phases</em></>} sub="Open any track to explore its sequential lessons and topics." />
         <PhaseGrid phases={phases} />
       </section>
 

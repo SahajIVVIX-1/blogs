@@ -32,7 +32,7 @@ export default function HomePage() {
   }
 
   const domains = [
-    { href: '/learning-path/', icon: 'map' as const, count: '15 phases', title: <>Curriculum <em>roadmap</em></>, text: 'A sequential path through Python internals, linear algebra, calculus, PyTorch, vision, transformers and autonomous agents.', cta: 'View the path' },
+    { href: '/learning-path/', icon: 'map' as const, count: '16 phases', title: <>Curriculum <em>roadmap</em></>, text: 'A sequential path through Python internals, linear algebra, calculus, PyTorch, vision, transformers and autonomous agents.', cta: 'View the path' },
     ...(personalPosts.length > 0
       ? [{ href: '/personal/', icon: 'leaf' as const, count: `${personalPosts.length.toLocaleString()} essays`, title: <>Personal &amp; <em>mindset</em></>, text: 'Deep work, stoic equanimity under technical crises, mental models, habits and lifelong compounding systems.', cta: 'Read essays' }]
       : []),
@@ -106,10 +106,10 @@ export default function HomePage() {
       <section className="section">
         <SectionHead
           kicker="Curriculum"
-          title={<>Fifteen phases, <em>one</em> path</>}
+          title={<>Sixteen phases, <em>one</em> path</>}
           sub="Step-by-step master tracks from Python to agentic systems."
           href="/learning-path/"
-          hrefLabel="All 15 phases"
+          hrefLabel="All 16 phases"
         />
         <PhaseGrid phases={phases} limit={6} />
       </section>

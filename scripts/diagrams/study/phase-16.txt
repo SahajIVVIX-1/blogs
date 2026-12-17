@@ -1,0 +1,314 @@
+@16.1
+a=Request arrives
+b=Prefill the whole prompt
+c=First token
+d=Decode one token
+e?=Stop token?
+f!=Response done
+a>b>c>d>e
+e-no>d
+e-yes>f
+@16.2
+a=Model shape: layers, KV heads, head size
+b=Multiply by 2 for keys and values
+c=Multiply by tokens and batch
+d?=Fits in free VRAM?
+e=Serve
+f=Fewer KV heads, lower precision, or smaller batch
+g!=Capacity plan
+a>b>c>d
+d-yes>e>g
+d-no>f>c
+@16.3
+a=Sequence grows by one token
+b?=Current block full?
+c=Take a free block
+d=Write into the block
+e=Update the block table
+f?=Sequence finished?
+g!=Blocks returned to the pool
+a>b
+b-yes>c>d
+b-no>d
+d>e>f
+f-no>a
+f-yes>g
+@16.4
+a=Request queue
+b=Scheduler runs each iteration
+c?=Free slot and KV blocks?
+d=Admit a request
+e=Decode one step for all
+f=Remove finished sequences
+a>b>c
+c-yes>d>e
+c-no>e
+e>f>b
+@16.5
+a=Long prompt arrives
+b=Split into chunks
+c=Fill the step budget: decodes plus one chunk
+d=Run the step
+e?=Prompt finished?
+f!=New request starts decoding
+a>b>c>d>e
+e-no>c
+e-yes>f
+@16.6
+a=Incoming token ids
+b=Walk the radix tree
+c?=Next token cached?
+d=Reuse KV block
+e=Prefill the remaining suffix
+f=Insert new nodes
+g!=Lower time to first token
+a>b>c
+c-yes>d>b
+c-no>e>f>g
+@16.7
+a=Input hidden states
+b=Project H query heads
+c=Project G key and value heads
+d=Repeat each KV head H over G times
+e=Attention per query head
+f!=Concatenate and project
+a>b>e
+a>c>d>e>f
+@16.8
+a=Token at position i
+b=Write to buffer slot i mod W
+c?=Buffer already full?
+d=Overwrite the oldest entry
+e=Fill an empty slot
+f!=Attend within the window
+a>b>c
+c-yes>d>f
+c-no>e>f
+@16.9
+a=Draft model proposes k tokens
+b=Target scores them in one pass
+c?=Token accepted?
+d=Keep and check the next
+e=Resample at the first rejection
+f!=Target-distributed output
+a>b>c
+c-yes>d>c
+c-no>e>f
+d>f
+@16.10
+a=Logits
+b=Divide by temperature
+c=Softmax
+d?=Filter?
+e=Top-p keeps mass p
+f=Min-p keeps a fraction of the top
+g=Sample
+h!=Next token
+a>b>c>d
+d-nucleus>e>g
+d-relative>f>g
+g>h
+@16.11
+a=Current grammar state
+b=List allowed tokens
+c=Mask all other logits
+d=Sample an allowed token
+e=Advance the state
+f?=Accepting state reached?
+g!=Valid output
+a>b>c>d>e>f
+f-no>a
+f-yes>g
+@16.12
+a=Float tensor
+b?=Skewed range?
+c=Symmetric: one scale
+d=Asymmetric: scale and zero point
+e=Round to integers
+f=Dequantize
+g!=Measure the error
+a>b
+b-no>c>e
+b-yes>d>e
+e>f>g
+@16.13
+a=Weight matrix
+b=Find the largest value per channel
+c?=One channel far larger?
+d=Per-channel scales
+e=Per-tensor scale is enough
+f=Quantize
+g!=Compare errors
+a>b>c
+c-yes>d>f
+c-no>e>f
+f>g
+@16.14
+a=Weights
+b=Split into blocks
+c=One scale per block
+d=Round to 16 levels
+e?=Error acceptable?
+f=Use smaller blocks or calibration
+g!=4-bit model
+a>b>c>d>e
+e-no>f>b
+e-yes>g
+@16.15
+a=Calibration activations
+b=Mean magnitude per input channel
+c=Scale salient weight channels up
+d=Quantize the weights
+e=Divide activations by the same scale
+f?=Output error lowest?
+g!=Chosen exponent
+a>b>c>d>e>f
+f-no>c
+f-yes>g
+@16.16
+a=Trained weights
+b=Score by magnitude
+c=Zero the smallest fraction
+d=Evaluate the output error
+e?=Quality kept?
+f=Raise sparsity or use a structured pattern
+g=Lower sparsity
+h!=Pruned model
+a>b>c>d>e
+e-yes>f>h
+e-no>g>c
+@16.17
+a=Matrix A
+b=Singular value decomposition
+c=Keep the top r values
+d?=Error below the target?
+e=Store two thin factors
+f=Increase r
+g!=Compressed layer
+a>b>c>d
+d-yes>e>g
+d-no>f>c
+@16.18
+a=Input batch
+b=Teacher logits
+c=Student logits
+d=Soften both with temperature T
+e=KL divergence times T squared
+f=Add label cross-entropy
+g!=Update the student
+a>b>d
+a>c>d>e>f>g
+@16.19
+a=Token
+b=Router scores the experts
+c=Pick the top k
+d?=Expert at capacity?
+e=Reroute or drop
+f=Run the expert
+g!=Weighted sum
+a>b>c>d
+d-yes>e>g
+d-no>f>g
+@16.20
+a=Request
+b=Prefill pool
+c=Transfer the KV cache
+d=Decode pool
+e?=Transfer cost small?
+f!=Isolated latency targets
+g!=Keep the phases together
+a>b>c>d>e
+e-yes>f
+e-no>g
+@16.21
+a=Forward pass
+b=Save every k-th activation
+c=Backward reaches a segment
+d=Recompute that segment
+e=Compute gradients and free memory
+f?=Segments left?
+g!=Memory traded for compute
+a>b>c>d>e>f
+f-yes>c
+f-no>g
+@16.22
+a=Data-parallel training
+b?=ZeRO stage?
+c=1: shard optimizer state
+d=2: also shard gradients
+e=3: also shard parameters
+f=Gather when needed
+g!=Lower memory per GPU
+a>b
+b-one>c>f
+b-two>d>f
+b-three>e>f
+f>g
+@16.23
+a=Value to store
+b?=Format?
+c=FP16: more precision, small range
+d=BF16: FP32 range
+e?=Gradient underflows?
+f=Scale the loss
+g!=Stable training
+a>b
+b-fp16>c>e
+b-bf16>d>g
+e-yes>f>g
+e-no>g
+@16.24
+a=Queries, keys, values
+b=Load one key block
+c=Update the running maximum and sum
+d=Rescale the partial output
+e?=More blocks?
+f!=Same result as full attention
+a>b>c>d>e
+e-yes>b
+e-no>f
+@16.25
+a=Query and key pairs
+b=Rotate query by position m
+c=Rotate key by position n
+d=Dot product
+e=Depends on m minus n
+f!=Relative position without added vectors
+a>b>d
+a>c>d>e>f
+@16.26
+a=New token needs cache space
+b?=Cache full?
+c=Append
+d=Rank old tokens by attention received
+e=Keep heavy hitters and recent ones
+f=Evict the rest
+g!=Bounded memory
+a>b
+b-no>c>g
+b-yes>d>e>f>c
+@16.27
+a=Choose a request rate
+b=Send requests open-loop
+c=Record first-token and per-token times
+d=Compute p50, p95, p99
+e?=Meets the target?
+f=Raise the rate
+g=Tune batching or add capacity
+h!=Capacity number
+a>b>c>d>e
+e-yes>f>b
+e-no>g>h
+@16.28
+a=GPU price per hour
+b=Measured tokens per second
+c=Average utilisation
+d=Cost per million tokens
+e?=Cheaper than an API?
+f!=Self-host
+g!=Use the API
+a>d
+b>d
+c>d>e
+e-yes>f
+e-no>g
