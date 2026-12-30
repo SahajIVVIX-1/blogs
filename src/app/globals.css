@@ -504,7 +504,8 @@ kbd { font: 500 11px/1 'JetBrains Mono', ui-monospace, monospace; padding: 4px 6
 .mermaid-fig pre.mermaid:not(.is-rendered):not(.is-failed)::after { content: "Rendering diagram…"; font: 500 11px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .mermaid-fig pre.mermaid.is-rendered { white-space: normal; }
 .mermaid-fig pre.mermaid svg { max-width: 100%; height: auto; }
-.mermaid-fig pre.mermaid.is-failed { justify-content: flex-start; overflow-x: auto !important; }
+.mermaid-fig pre.mermaid.is-failed { justify-content: center; }
+.mermaid-fig pre.mermaid button { font: 500 12px/1 'JetBrains Mono', ui-monospace, monospace; padding: .7rem 1.1rem; border: 1px solid var(--rule-2); border-radius: 999px; color: var(--ink-2); background: transparent; cursor: pointer; }
 /* Typography inside diagrams must not change the text metrics Mermaid measured with. */
 .mermaid-fig .nodeLabel p, .mermaid-fig .edgeLabel p, .mermaid-fig .label p, .mermaid-fig foreignObject p { margin: 0 !important; line-height: 1.5 !important; }
 .mermaid-fig foreignObject b, .mermaid-fig foreignObject strong { font-weight: 700; color: inherit; }

@@ -1461,5 +1461,26 @@
       "Load Testing: Percentiles Over Averages",
       "Cost per Million Tokens"
     ]
+  },
+  {
+    "n": 17,
+    "name": "Reliable Agent Systems",
+    "from": "2026-12-19",
+    "to": "2026-12-31",
+    "topics": [
+      "Why Long Agent Tasks Fail: Compounding Error",
+      "Retrying With Feedback Instead of Retrying Blind",
+      "Validating Tool Calls Before Running Them",
+      "Spending a Context Budget",
+      "Agent Memory That Ranks by Relevance, Recency and Importance",
+      "Indirect Prompt Injection and Trust Boundaries",
+      "Permission Gates and Least Privilege",
+      "Error Bars for Agent Evals",
+      "Position Bias in LLM Judges",
+      "Majority Voting and the Cost of Correlated Errors",
+      "Generate and Verify",
+      "Stopping Loops and Enforcing Budgets",
+      "Checkpoints, Idempotency and Safe Resume"
+    ]
   }
 ]

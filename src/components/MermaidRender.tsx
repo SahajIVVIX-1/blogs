@@ -19,6 +19,36 @@ export default function MermaidRender() {
     let running = false;
     let again = false;
     let seq = 0;
+    let attempts = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    // A diagram fails when a lazily loaded mermaid chunk does not arrive (network blip, or a tab left open
+    // across a deploy). Retry, then reload once for fresh files; never show the diagram source to readers.
+    const recover = (failed: HTMLElement[]) => {
+      if (!alive || !failed.length) return;
+      clearTimeout(timer);
+      if (attempts < 2) {
+        attempts += 1;
+        timer = setTimeout(render, 800 * attempts);
+        return;
+      }
+      const key = `mermaid-reload:${location.pathname}`;
+      try {
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          location.reload();
+          return;
+        }
+      } catch {}
+      failed.forEach((n) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Diagram did not load. Tap to retry';
+        button.onclick = () => location.reload();
+        n.replaceChildren(button);
+        n.classList.add('is-failed');
+      });
+    };
 
     const rgb = (cs: CSSStyleDeclaration, name: string) => `rgb(${cs.getPropertyValue(name).trim().split(/\s+/).join(',')})`;
 
@@ -28,6 +58,7 @@ export default function MermaidRender() {
         return;
       }
       running = true;
+      const failed: HTMLElement[] = [];
       try {
         const mermaid = (await import('mermaid')).default;
         try {
@@ -80,16 +111,19 @@ export default function MermaidRender() {
             const title = /^\s*T\(\["(.+?)"\]\)/m.exec(src)?.[1];
             if (title) n.setAttribute('aria-label', 'Diagram: ' + title.replace(/#amp;/g, '&').replace(/#quot;/g, '"'));
           } catch {
-            n.textContent = src;
-            n.classList.add('is-failed');
+            n.textContent = '';
+            n.classList.remove('is-rendered', 'is-failed');
+            failed.push(n);
           }
         }
+      } catch {
+        failed.push(...nodes.filter((n) => !n.classList.contains('is-rendered')));
       } finally {
         running = false;
         if (again && alive) {
           again = false;
           render();
-        }
+        } else recover(failed);
       }
     };
 
@@ -101,6 +135,7 @@ export default function MermaidRender() {
 
     return () => {
       alive = false;
+      clearTimeout(timer);
       mo.disconnect();
     };
   }, []);

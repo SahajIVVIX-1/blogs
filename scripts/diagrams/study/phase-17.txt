@@ -1,0 +1,160 @@
+@17.1
+a=Task needs many steps
+b=Run one step
+c?=Check passes?
+d=Retry the step
+e?=Steps left?
+f!=Task succeeds
+a>b>c
+c-no>d>b
+c-yes>e
+e-yes>b
+e-no>f
+@17.2
+a=Make an attempt
+b?=Test passes?
+c=Capture the exact error
+d=Revise using that error
+e?=Feedback still consistent?
+f=Discard conclusions and restart
+g!=Return result
+a>b
+b-yes>g
+b-no>c>e
+e-yes>d>a
+e-no>f>a
+@17.3
+a=Model emits tool call text
+b?=Valid JSON and known tool?
+c?=Fields and types correct?
+d?=Session user may do this?
+e=Execute
+f!=Return the reason to the model
+a>b
+b-no>f
+b-yes>c
+c-no>f
+c-yes>d
+d-no>f
+d-yes>e
+@17.4
+a=All candidate messages
+b=Pin goal and rules
+c=Rank the rest by value per token
+d?=Fits the budget?
+e=Include it
+f=Summarise or drop
+g!=Order with key items at the edges
+a>b>c>d
+d-yes>e>g
+d-no>f>g
+@17.5
+a=New query
+b=Score relevance
+c=Add recency and importance
+d?=Newer fact on the same key?
+e=Replace the old note
+f=Keep as stored
+g!=Read the top notes
+a>b>c>d
+d-yes>e>g
+d-no>f>g
+@17.6
+a=Agent reads content
+b?=From a trusted user?
+c=Mark context as tainted
+d=Propose an action
+e?=Risky and tainted?
+f=Ask a person
+g!=Run it
+a>b
+b-no>c>d
+b-yes>d
+d>e
+e-yes>f>g
+e-no>g
+@17.7
+a=Proposed action
+b?=Path inside workspace?
+c?=Can it be undone?
+d?=Spends money or leaves the machine?
+e=Allow
+f=Ask with exact details
+g!=Block
+a>b
+b-no>f
+b-yes>c
+c-no>f
+c-yes>d
+d-yes>g
+d-no>e
+@17.8
+a=Run both models on the same tasks
+b=Count where they disagree
+c=Compute intervals and a sign test
+d?=Difference beyond noise?
+e=Add more tasks
+f!=Report with the interval
+a>b>c>d
+d-no>e>a
+d-yes>f
+@17.9
+a=Two answers to compare
+b=Judge with A first
+c=Judge with B first
+d?=Same winner both ways?
+e=Count the win
+f=Record a tie
+g!=Audit a sample by hand
+a>b>c>d
+d-yes>e>g
+d-no>f>g
+@17.10
+a=Question
+b=Sample several answers
+c=Extract each final answer
+d=Take the most common
+e?=Independent check available?
+f=Verify the winner
+g!=Return with agreement rate
+a>b>c>d>e
+e-yes>f>g
+e-no>g
+@17.11
+a=Problem
+b=Generator proposes a candidate
+c?=Checker accepts?
+d=Feed the failure back
+e?=Budget left?
+f=Report no verified answer
+g!=Return verified answer
+a>b>c
+c-yes>g
+c-no>d>e
+e-yes>b
+e-no>f
+@17.12
+a=Agent picks an action
+b=Hash action with current state
+c?=Seen too often?
+d?=Budget exceeded?
+e=Execute and continue
+f!=Stop and report why
+a>b>c
+c-yes>f
+c-no>d
+d-yes>f
+d-no>e>a
+@17.13
+a=Load the checkpoint
+b=Take the next step
+c?=Already recorded?
+d=Run with an idempotency key
+e=Record it atomically
+f?=More steps?
+g!=Done
+a>b>c
+c-yes>f
+c-no>d>e>f
+f-yes>b
+f-no>g

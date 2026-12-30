@@ -20,6 +20,7 @@ for (const f of fs.readdirSync(dir).filter((x) => /^ai_[a-z]\.json$/.test(x)).so
       '## The technical details', '',
       isRelease ? 'From the release notes:' : `From the ${s.publisher} post:`, '',
       ...p.details.map((d) => `- ${d}`), '',
+      ...(p.check ? ['## What to check before you adopt it', '', ...p.check.map((c) => `- ${c}`), ''] : []),
       '## Why it matters', '', p.why,
     ].join('\n');
     const { skipped: sk } = await writePost({
